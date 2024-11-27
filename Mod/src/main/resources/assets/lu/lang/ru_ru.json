@@ -1,0 +1,8 @@
+{
+	"block.lu.stone_sand": "Каменный песок",
+
+	"item.lu.silver_ingot": "Серебрянный слиток",
+	
+	"itemGroup.lu.resources": "Ресурсы",
+	"itemGroup.lu.natural": "Натуральное"
+}

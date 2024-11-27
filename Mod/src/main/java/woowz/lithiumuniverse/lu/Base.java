@@ -5,15 +5,26 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import woowz.lithiumuniverse.lu.register.MODBlocks;
+import woowz.lithiumuniverse.lu.register.MODItems;
 
 @Mod(S.ModID)
 public class Base
 {
     public Base()
     {
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        modEventBus.addListener(this::commonSetup);
+        bus.addListener(this::commonSetup);
+        CreativeTab.register(bus);
+
+        /* Регистрация новых предметов */
+        MODItems.register(bus);
+        /* Регистрация новых блоков */
+        MODBlocks.register(bus);
+
+        /* Создание меню креатива */
+        bus.addListener(CreativeTab::CreativeTabInstall);
 
         MinecraftForge.EVENT_BUS.register(this);
     }
