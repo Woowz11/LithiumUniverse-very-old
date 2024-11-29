@@ -1,29 +1,17 @@
 {
-  "type": "minecraft:overworld",
+  "type": "lu:no_atmosphere_rock_planet",
   "generator": {
     "type": "minecraft:noise",
-    "settings": "minecraft:overworld",
+    "settings": "lu:moon",
     "biome_source": {
       "type": "minecraft:multi_noise",
       "biomes": [
         {
-          "biome": "minecraft:forest",
+          "biome": "lu:moon_plains",
           "parameters": {
             "temperature": 0,
             "humidity": 0,
-            "continentalness": 1,
-            "erosion": 1,
-            "weirdness": 1,
-            "depth": -2,
-            "offset": 0
-          }
-        },
-        {
-          "biome": "minecraft:ocean",
-          "parameters": {
-            "temperature": 0,
-            "humidity": 0,
-            "continentalness": 1,
+            "continentalness": 0,
             "erosion": 0,
             "weirdness": 0,
             "depth": 0,

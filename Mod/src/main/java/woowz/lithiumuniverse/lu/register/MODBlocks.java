@@ -1,10 +1,13 @@
 package woowz.lithiumuniverse.lu.register;
 
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -18,9 +21,11 @@ public class MODBlocks {
 
     /*=================================================================*/
 
-    public static final RegistryObject<Block> STONE_SAND = registerBlock("stone_sand",()-> new Block(BlockBehaviour.Properties.of()
-            .strength(4f)
+    public static final RegistryObject<Block> STONE_SAND = registerBlock("stone_sand",()-> new ColoredFallingBlock(new ColorRGBA(8323071), BlockBehaviour.Properties.of()
+            .mapColor(MapColor.STONE)
+            .strength(0.5f)
             .sound(SoundType.SAND)
+
     ));
 
     /*=================================================================*/

@@ -1,6 +1,6 @@
 {
 	"parent": "minecraft:block/cube_all",
 	"textures":{
-		"all": "lu:item/metal/silver/ingot"
+		"all": "lu:block/natural/stone_sand"
 	}
 }

@@ -21,6 +21,8 @@ public class Private {
                     return (T)(Boolean)value;
                 } else if (fieldType.getName().equals("long")) {
                     return (T)(Long)value;
+                } else if (fieldType.getName().equals("int")) {
+                    return (T)(Integer)value;
                 }
                 return fieldType.cast(value);
             } else {

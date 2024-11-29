@@ -1,7 +1,10 @@
 {
-	"variants":{
-		"":{
-			"model": "lu:block/stone_sand"
-		}
-	}
+  "variants": {
+    "": [
+      { "model": "lu:block/stone_sand" },
+      { "model": "lu:block/stone_sand", "y": 90 },
+      { "model": "lu:block/stone_sand", "y": 180 },
+	  { "model": "lu:block/stone_sand", "y": 270 }
+    ]
+  }
 }
