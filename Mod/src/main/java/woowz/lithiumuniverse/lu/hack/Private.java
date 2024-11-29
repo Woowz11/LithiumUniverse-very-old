@@ -29,7 +29,7 @@ public class Private {
                 return fieldType.cast(value);
             }
         } catch (NoSuchFieldException | IllegalAccessException e){
-            L.error("Can't get private ("+fieldType.getName()+") value"+e.getMessage());
+            L.error("Can't get private ({}) value{}", fieldType.getName(), e.getMessage());
             return null;
         }
     }
@@ -41,7 +41,7 @@ public class Private {
             ClassField.setAccessible(true);
             ClassField.set(Comp,Value);
         } catch (NoSuchFieldException | IllegalAccessException e) {
-            L.error("Can't set private ("+Value.getClass().getName()+") value"+e.getMessage());
+            L.error("Can't set private ({}) value{}", Value.getClass().getName(), e.getMessage());
         }
     }
 
@@ -50,13 +50,13 @@ public class Private {
         try {
             Method privateMethod = Comp.getClass().getDeclaredMethod(VoidName, String[].class);
             privateMethod.setAccessible(true);
-            privateMethod.invoke(Comp, (Object) Args);
+            privateMethod.invoke(Comp, Args);
         } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
-            L.error("Can't run private void " + VoidName + ": " + e.getMessage());
+            L.error("Can't run private void {}: {}", VoidName, e.getMessage());
         }
     }
     public static void Run(Object Comp, String VoidName){
-        Run(Comp,VoidName,null);
+        Run(Comp,VoidName,new Object[]{});
     }
 
     /*Вызывать приватную функцию с возвратом*/
@@ -64,24 +64,13 @@ public class Private {
         try {
             Method privateMethod = Comp.getClass().getDeclaredMethod(VoidName, String[].class);
             privateMethod.setAccessible(true);
-            Object result = privateMethod.invoke(Comp, (Object) Args);
-            return result;
+            return privateMethod.invoke(Comp, Args);
         } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
-            L.error("Can't run private void (with return) " + VoidName + ": " + e.getMessage());
+            L.error("Can't run private void (with return) {}: {}", VoidName, e.getMessage());
         }
         return null;
     }
-
-    /*public static ResourceLocation ResourceLocationwithCustomNamespace(String Namespace, String Path){
-        try {
-            Class<?> resourceLocationClass = ResourceLocation.class;
-            Method createUntrustedMethod = resourceLocationClass.getDeclaredMethod("createUntrusted", String.class, String.class);
-            createUntrustedMethod.setAccessible(true);
-            ResourceLocation result = (ResourceLocation) createUntrustedMethod.invoke(null, Namespace, Path);
-            return result;
-        } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
-            WP.LogError("Can't get ResourceLocation ("+Path+") from ("+Namespace+") " + e.getMessage());
-        }
-        return null;
-    }*/
+    public static Object RunReturn(Object Comp, String VoidName){
+        return RunReturn(Comp,VoidName,new Object[]{});
+    }
 }

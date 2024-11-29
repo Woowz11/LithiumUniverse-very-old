@@ -21,7 +21,7 @@ public class MODBlocks {
 
     /*=================================================================*/
 
-    public static final RegistryObject<Block> STONE_SAND = registerBlock("stone_sand",()-> new ColoredFallingBlock(new ColorRGBA(8323071), BlockBehaviour.Properties.of()
+    public static final RegistryObject<Block> STONE_SAND = registerBlock("stone_sand",()-> new ColoredFallingBlock(new ColorRGBA(MapColor.STONE.col), BlockBehaviour.Properties.of()
             .mapColor(MapColor.STONE)
             .strength(0.5f)
             .sound(SoundType.SAND)

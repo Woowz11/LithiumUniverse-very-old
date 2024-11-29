@@ -3,6 +3,10 @@
   "package": "woowz.lithiumuniverse.lu.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BaseFireBlockMixin",
+    "FallingBlockEntityMixin",
+    "ForgeHooksMixin",
+    "LivingEntityMixin"
   ],
   "client": [
     "LevelRendererMixin"
