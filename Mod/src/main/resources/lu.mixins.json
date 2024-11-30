@@ -4,12 +4,15 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BaseFireBlockMixin",
+    "CreativeModeTabsMixin",
     "FallingBlockEntityMixin",
     "ForgeHooksMixin",
+    "LevelMixin",
     "LivingEntityMixin"
   ],
   "client": [
-    "LevelRendererMixin"
+    "LevelRendererMixin",
+    "LightTextureMixin"
   ],
   "injectors": {
     "defaultRequire": 1

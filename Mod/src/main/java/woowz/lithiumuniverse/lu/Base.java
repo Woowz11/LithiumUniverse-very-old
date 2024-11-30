@@ -16,15 +16,11 @@ public class Base
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
         bus.addListener(this::commonSetup);
-        CreativeTab.register(bus);
 
         /* Регистрация новых предметов */
         MODItems.register(bus);
         /* Регистрация новых блоков */
         MODBlocks.register(bus);
-
-        /* Создание меню креатива */
-        bus.addListener(CreativeTab::CreativeTabInstall);
 
         MinecraftForge.EVENT_BUS.register(this);
     }

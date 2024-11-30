@@ -29,7 +29,7 @@ public class Private {
                 return fieldType.cast(value);
             }
         } catch (NoSuchFieldException | IllegalAccessException e){
-            L.error("Can't get private ({}) value{}", fieldType.getName(), e.getMessage());
+            L.error("Can't get private ({}) value {}", fieldType.getName(), e.getMessage());
             return null;
         }
     }
@@ -41,7 +41,7 @@ public class Private {
             ClassField.setAccessible(true);
             ClassField.set(Comp,Value);
         } catch (NoSuchFieldException | IllegalAccessException e) {
-            L.error("Can't set private ({}) value{}", Value.getClass().getName(), e.getMessage());
+            L.error("Can't set private ({}) value {}", Value.getClass().getName(), e.getMessage());
         }
     }
 

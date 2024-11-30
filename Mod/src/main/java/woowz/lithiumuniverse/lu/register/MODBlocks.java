@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -21,12 +22,29 @@ public class MODBlocks {
 
     /*=================================================================*/
 
-    public static final RegistryObject<Block> STONE_SAND = registerBlock("stone_sand",()-> new ColoredFallingBlock(new ColorRGBA(MapColor.STONE.col), BlockBehaviour.Properties.of()
-            .mapColor(MapColor.STONE)
-            .strength(0.5f)
-            .sound(SoundType.SAND)
+    public static final RegistryObject<Block> STONE_SAND = REGISTER_FALLING_BLOCK("stone_sand",BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE)
+                    .strength(0.5f)
+                    .sound(SoundType.SAND)
+                    .instrument(NoteBlockInstrument.SNARE)
+            ,MapColor.STONE.col);
 
-    ));
+    public static final RegistryObject<Block> HARD_STONE = REGISTER_BLOCK("hard_stone",BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DEEPSLATE)
+                    .strength(-1, 3600000)
+                    .sound(SoundType.DEEPSLATE)
+                    .instrument(NoteBlockInstrument.BASEDRUM)
+            );
+
+    /*=================================================================*/
+
+    private static RegistryObject<Block> REGISTER_BLOCK(String ID,  BlockBehaviour.Properties block){
+        return registerBlock(ID,()-> new Block(block));
+    }
+
+    private static RegistryObject<Block> REGISTER_FALLING_BLOCK(String ID, BlockBehaviour.Properties block, int DustColor){
+        return registerBlock(ID,()-> new ColoredFallingBlock(new ColorRGBA(DustColor), block));
+    }
 
     /*=================================================================*/
 

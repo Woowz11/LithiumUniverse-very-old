@@ -373,7 +373,7 @@
           "false_at_and_above": {
             "above_bottom": 5
           },
-          "random_name": "minecraft:bedrock",
+          "random_name": "lu:hard_stone",
           "true_at_and_below": {
             "above_bottom": 0
           }
@@ -381,7 +381,7 @@
         "then_run": {
           "type": "minecraft:block",
           "result_state": {
-            "Name": "minecraft:bedrock"
+            "Name": "lu:hard_stone"
           }
         }
       },
