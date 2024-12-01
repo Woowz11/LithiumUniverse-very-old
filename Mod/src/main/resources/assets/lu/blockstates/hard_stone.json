@@ -1,5 +1,26 @@
 {
   "variants": {
-    "": { "model": "lu:block/hard_stone" }
+    "": [
+      {
+        "model": "lu:block/hard_stone",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "lu:block/hard_stone_mirrored",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "lu:block/hard_stone",
+        "x": 90,
+        "y": 90
+      },
+      {
+        "model": "lu:block/hard_stone_mirrored",
+        "x": 90,
+        "y": 90
+      }
+    ]
   }
 }

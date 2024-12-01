@@ -2,6 +2,11 @@
 	"block.lu.stone_sand": "Каменный песок",
 	"block.lu.hard_stone": "Нерушимый камень",
 
+	"block.lu.moon_cheese_ore"  : "Руда лунного сыра",
+	"block.lu.moon_cheese_block": "Блок лунного сыра",
+	
+	"item.lu.moon_cheese" : "Лунный сыр",
+	
 	"item.lu.silver_ingot"      : "Серебряный слиток",
 	"item.lu.tin_ingot"         : "Оловянный слиток",
 	"item.lu.bronze_ingot"      : "Бронзовый слиток",

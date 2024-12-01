@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.0,
+  "group": "diamond",
+  "ingredient": {
+    "item": "lu:moon_cheese_ore"
+  },
+  "result": {
+    "id": "lu:moon_cheese"
+  }
+}

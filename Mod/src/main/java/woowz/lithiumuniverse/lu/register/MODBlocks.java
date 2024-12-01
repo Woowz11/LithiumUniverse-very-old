@@ -19,22 +19,42 @@ import java.util.function.Supplier;
 
 public class MODBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, S.ModID);
+    public static final float UnbreakableDestroyTime = -1f;
+    public static final float UnbreakableResistance = 3600000f;
+
+    public static final float SandDestroyTime = 0.5f;
+    public static final float SandResistance = 0f;
+
+    public static final float DeepslateDestroyTime = 4.5f;
+    public static final float DeepslateResistance = 6f;
 
     /*=================================================================*/
 
     public static final RegistryObject<Block> STONE_SAND = REGISTER_FALLING_BLOCK("stone_sand",BlockBehaviour.Properties.of()
                     .mapColor(MapColor.STONE)
-                    .strength(0.5f)
+                    .strength(SandDestroyTime,SandResistance)
                     .sound(SoundType.SAND)
                     .instrument(NoteBlockInstrument.SNARE)
             ,MapColor.STONE.col);
 
     public static final RegistryObject<Block> HARD_STONE = REGISTER_BLOCK("hard_stone",BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.DEEPSLATE)
-                    .strength(-1, 3600000)
-                    .sound(SoundType.DEEPSLATE)
-                    .instrument(NoteBlockInstrument.BASEDRUM)
-            );
+            .mapColor(MapColor.DEEPSLATE)
+            .strength(UnbreakableDestroyTime, UnbreakableResistance)
+            .sound(SoundType.DEEPSLATE)
+            .instrument(NoteBlockInstrument.BASEDRUM)
+    );
+
+    public static final RegistryObject<Block> MOON_CHEESE_ORE = REGISTER_BLOCK("moon_cheese_ore",BlockBehaviour.Properties.of()
+            .mapColor(MapColor.DEEPSLATE)
+            .strength(DeepslateDestroyTime+0.5f, DeepslateResistance-3f)
+            .sound(SoundType.DEEPSLATE)
+    );
+
+    public static final RegistryObject<Block> MOON_CHEESE_BLOCK = REGISTER_BLOCK("moon_cheese_block",BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_YELLOW) // ?????????
+            .strength(SandDestroyTime,SandResistance) // ?????????
+            .sound(SoundType.SPONGE)
+    );
 
     /*=================================================================*/
 

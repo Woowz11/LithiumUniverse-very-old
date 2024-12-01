@@ -1,7 +1,12 @@
 {
 	"block.lu.stone_sand": "Stone Sand",
 	"block.lu.hard_stone": "Hard Stone",
+	
+	"block.lu.moon_cheese_ore"  : "Moon Cheese Ore",
+	"block.lu.moon_cheese_block": "Moon Cheese Block",
 
+	"item.lu.moon_cheese" : "Moon Cheese",
+	
 	"item.lu.silver_ingot"      : "Silver Ingot",
 	"item.lu.tin_ingot"         : "Tin Ingot",
 	"item.lu.bronze_ingot"      : "Bronze Ingot",

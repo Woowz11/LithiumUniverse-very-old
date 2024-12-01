@@ -676,6 +676,7 @@ public class CreativeModeTabsMixin {
             CATEGORY.accept(Items.DEEPSLATE_LAPIS_ORE);
             CATEGORY.accept(Items.DIAMOND_ORE);
             CATEGORY.accept(Items.DEEPSLATE_DIAMOND_ORE);
+            CATEGORY.accept(MODBlocks.MOON_CHEESE_ORE.get());
             CATEGORY.accept(Items.NETHER_GOLD_ORE);
             CATEGORY.accept(Items.NETHER_QUARTZ_ORE);
             CATEGORY.accept(Items.ANCIENT_DEBRIS);
@@ -827,6 +828,7 @@ public class CreativeModeTabsMixin {
             CATEGORY.accept(Items.CARVED_PUMPKIN);
             CATEGORY.accept(Items.JACK_O_LANTERN);
             CATEGORY.accept(Items.HAY_BLOCK);
+            CATEGORY.accept(MODBlocks.MOON_CHEESE_BLOCK.get());
             CATEGORY.accept(Items.BEE_NEST);
             CATEGORY.accept(Items.HONEYCOMB_BLOCK);
             CATEGORY.accept(Items.SLIME_BLOCK);
@@ -1389,6 +1391,7 @@ public class CreativeModeTabsMixin {
             CATEGORY.accept(Items.COOKED_SALMON);
             CATEGORY.accept(Items.TROPICAL_FISH);
             CATEGORY.accept(Items.PUFFERFISH);
+            CATEGORY.accept(MODItems.MOON_CHEESE.get());
             CATEGORY.accept(Items.BREAD);
             CATEGORY.accept(Items.COOKIE);
             CATEGORY.accept(Items.CAKE);

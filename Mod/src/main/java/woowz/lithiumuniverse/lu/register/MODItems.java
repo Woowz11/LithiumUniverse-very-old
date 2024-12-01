@@ -1,5 +1,7 @@
 package woowz.lithiumuniverse.lu.register;
 
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.food.Foods;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -12,6 +14,8 @@ public class MODItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, S.ModID);
 
     /*=================================================================*/
+
+    public static final RegistryObject<Item> MOON_CHEESE = REGISTER_FOOD("moon_cheese",new Item.Properties(),4,1.2f);
 
     /* Слитки металлов */
     public static final RegistryObject<Item> SILVER_INGOT       = REGISTER_ITEM("silver_ingot",new Item.Properties());
@@ -68,6 +72,12 @@ public class MODItems {
     /* Регистрация обычного предмета */
     private static RegistryObject<Item> REGISTER_ITEM(String ID, Item.Properties Prop){
         return ITEMS.register(ID,()->new Item(Prop));
+    }
+
+    /* Регистрация еды */
+    private static RegistryObject<Item> REGISTER_FOOD(String ID, Item.Properties Prop, int FoodPoints, float Ratio){
+        FoodProperties FP = (new FoodProperties.Builder()).nutrition(FoodPoints).saturationModifier(Ratio/2).build();
+        return ITEMS.register(ID,()->new Item(Prop.food(FP)));
     }
 
     public static void register(IEventBus bus){
