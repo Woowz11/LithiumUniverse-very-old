@@ -1,0 +1,25 @@
+{
+	"type": "lu:sphere",
+	"config": {
+		"height": {
+			"type": "minecraft:uniform",
+			"max_inclusive": 15,
+			"min_inclusive": 5
+		},
+		"width": {
+			"type": "minecraft:uniform",
+			"max_inclusive": 60,
+			"min_inclusive": 20
+		},
+		"roughness": 50,
+		"state": {
+			"fallback": {
+				"type": "minecraft:simple_state_provider",
+				"state": {
+					"Name": "minecraft:air"
+				}
+			},
+			"rules": []
+		}
+	}
+}

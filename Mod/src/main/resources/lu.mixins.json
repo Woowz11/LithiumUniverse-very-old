@@ -9,7 +9,8 @@
     "FallingBlockEntityMixin",
     "ForgeHooksMixin",
     "LevelMixin",
-    "LivingEntityMixin"
+    "LivingEntityMixin",
+    "PrimaryLevelDataMixin"
   ],
   "client": [
     "LevelRendererMixin",

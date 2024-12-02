@@ -15,6 +15,7 @@ public class MODItems {
 
     /*=================================================================*/
 
+    /* Еда */
     public static final RegistryObject<Item> MOON_CHEESE = REGISTER_FOOD("moon_cheese",new Item.Properties(),4,1.2f);
 
     /* Слитки металлов */
@@ -67,11 +68,25 @@ public class MODItems {
     public static final RegistryObject<Item> TERASTAL_INGOT     = REGISTER_ITEM("terastal_ingot",new Item.Properties().rarity(Rarity.RARE));
     public static final RegistryObject<Item> GRAVIGRUM_INGOT    = REGISTER_ITEM("gravigrum_ingot",new Item.Properties().rarity(Rarity.EPIC));
 
+    /* Модули */
+    public static final RegistryObject<Item> GRAVITY_MODULE        = REGISTER_MODULE("gravity_module",new Item.Properties().rarity(Rarity.EPIC));
+    public static final RegistryObject<Item> GRAVITY_MODULE_EXTRA  = REGISTER_MODULE("gravity_module_extra",new Item.Properties().rarity(Rarity.RARE));
+    public static final RegistryObject<Item> GRAVITY_MODULE_MEDIUM = REGISTER_MODULE("gravity_module_medium",new Item.Properties().rarity(Rarity.UNCOMMON));
+    public static final RegistryObject<Item> GRAVITY_MODULE_LITE   = REGISTER_MODULE("gravity_module_lite",new Item.Properties());
+    public static final RegistryObject<Item> GRAVITY_MODULE_UP     = REGISTER_MODULE("gravity_module_up",new Item.Properties().rarity(Rarity.RARE));
+    public static final RegistryObject<Item> GRAVITY_MODULE_DOWN   = REGISTER_MODULE("gravity_module_down",new Item.Properties().rarity(Rarity.RARE));
+    public static final RegistryObject<Item> GRAVITY_MODULE_MOON   = REGISTER_MODULE("gravity_module_moon",new Item.Properties().rarity(Rarity.RARE));
+
     /*=================================================================*/
 
     /* Регистрация обычного предмета */
     private static RegistryObject<Item> REGISTER_ITEM(String ID, Item.Properties Prop){
         return ITEMS.register(ID,()->new Item(Prop));
+    }
+
+    /* Регистрация модуля */
+    private static RegistryObject<Item> REGISTER_MODULE(String ID, Item.Properties Prop){
+        return ITEMS.register(ID,()->new Item(Prop.stacksTo(1)));
     }
 
     /* Регистрация еды */

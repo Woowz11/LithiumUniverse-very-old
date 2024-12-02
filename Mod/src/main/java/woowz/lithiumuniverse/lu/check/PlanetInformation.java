@@ -1,11 +1,10 @@
 package woowz.lithiumuniverse.lu.check;
 
-import com.mojang.logging.LogUtils;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.dimension.DimensionType;
 import woowz.lithiumuniverse.lu.S;
+import woowz.lithiumuniverse.lu.register.MODItems;
 
 public class PlanetInformation {
     /* На планете есть кислород? */
@@ -33,8 +32,38 @@ public class PlanetInformation {
         double result = 1;
         String dimension = entity.level().dimension().location().toString();
 
+        double MOON_GRAVITY = 0.16;
+
         if(dimension.equals(S.ModID +":moon")){
-            result = 0.16;
+            result = MOON_GRAVITY;
+        }
+
+        if(entity instanceof LivingEntity) {
+            double tothatgravity = 1;
+            if (MobInformation.GetItemsCountInInventory((LivingEntity)entity, MODItems.GRAVITY_MODULE_MOON.get())>=1) {
+                result = MOON_GRAVITY;
+                tothatgravity = MOON_GRAVITY;
+            } else if (MobInformation.GetItemsCountInInventory((LivingEntity)entity, MODItems.GRAVITY_MODULE.get())>=1){
+                result = 1;
+
+            } else if (MobInformation.GetItemsCountInInventory((LivingEntity)entity, MODItems.GRAVITY_MODULE_EXTRA.get())>=1) {
+                result = org.joml.Math.lerp(result,1,0.75);
+            } else if (MobInformation.GetItemsCountInInventory((LivingEntity)entity, MODItems.GRAVITY_MODULE_MEDIUM.get())>=1) {
+                result = org.joml.Math.lerp(result,1,0.5);
+            } else if (MobInformation.GetItemsCountInInventory((LivingEntity)entity, MODItems.GRAVITY_MODULE_LITE.get())>=1) {
+                result = org.joml.Math.lerp(result,1,0.25);
+            }
+
+            result *= MobInformation.GetItemsCountInInventory((LivingEntity)entity, MODItems.GRAVITY_MODULE_UP.get())+1;
+            result /= MobInformation.GetItemsCountInInventory((LivingEntity)entity, MODItems.GRAVITY_MODULE_DOWN.get())+1;
+
+            if (MobInformation.GetItemsCountInInventory((LivingEntity)entity, MODItems.GRAVITY_MODULE_EXTRA.get())>=1) {
+                result = org.joml.Math.lerp(result,tothatgravity,0.25);
+            } else if (MobInformation.GetItemsCountInInventory((LivingEntity)entity, MODItems.GRAVITY_MODULE_MEDIUM.get())>=1) {
+                result = org.joml.Math.lerp(result,tothatgravity,0.075);
+            } else if (MobInformation.GetItemsCountInInventory((LivingEntity)entity, MODItems.GRAVITY_MODULE_LITE.get())>=1) {
+                result = org.joml.Math.lerp(result,tothatgravity,0.005);
+            }
         }
 
         if(!PlanetInformation.EmptyWorldBelowBedrock(entity.level())){

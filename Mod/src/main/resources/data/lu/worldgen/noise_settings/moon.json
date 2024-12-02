@@ -109,7 +109,7 @@
                                             "type": "minecraft:noise",
                                             "noise": "minecraft:cave_cheese",
                                             "xz_scale": 1,
-                                            "y_scale": 0.6666666666666666
+                                            "y_scale": 10.666666
                                           }
                                         },
                                         "max": 1,

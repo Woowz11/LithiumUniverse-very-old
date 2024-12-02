@@ -7,6 +7,14 @@
 
 	"item.lu.moon_cheese" : "Moon Cheese",
 	
+	"item.lu.gravity_module"        : "Gravity Module",
+	"item.lu.gravity_module_moon"   : "Moon Gravity Module",
+	"item.lu.gravity_module_extra"  : "Gravity Module E",
+	"item.lu.gravity_module_medium" : "Gravity Module M",
+	"item.lu.gravity_module_lite"   : "Gravity Module L",
+	"item.lu.gravity_module_up"     : "Gravity Module UP",
+	"item.lu.gravity_module_down"   : "Gravity Module DOWN",
+	
 	"item.lu.silver_ingot"      : "Silver Ingot",
 	"item.lu.tin_ingot"         : "Tin Ingot",
 	"item.lu.bronze_ingot"      : "Bronze Ingot",
@@ -25,7 +33,7 @@
 	"item.lu.nickel_ingot"      : "Nickel Ingot",
 	"item.lu.lead_ingot"        : "Lead Ingot",
 	"item.lu.babbitt_ingot"     : "Babbitt Ingot",
-	"item.lu.manganin_ingot"     : "Mangnin Ingot",
+	"item.lu.manganin_ingot"    : "Mangnin Ingot",
 	"item.lu.chrome_ingot"      : "Chrome Ingot",
 	"item.lu.nichrome_ingot"    : "Nichrome Ingot",
 	"item.lu.cobalt_ingot"      : "Cobalt Ingot",
@@ -54,5 +62,9 @@
 	"item.lu.adamantium_ingot"  : "Adamantium Ingot",
 	"item.lu.mifril_ingot"      : "Mifrul Ingot",
 	"item.lu.terastal_ingot"    : "Terastal Ingot",
-	"item.lu.gravigrum_ingot"   : "Gravigrum Ingot"
+	"item.lu.gravigrum_ingot"   : "Gravigrum Ingot",
+	
+	"commands.lu.switchdimension.notplayer" : "This command can only be used by a player!",
+	"commands.lu.switchdimension.already"   : "You're already in this dimension [{dimension}]!",
+	"commands.lu.switchdimension"           : "You have been teleported to a dimension [{dimension}]!"
 }

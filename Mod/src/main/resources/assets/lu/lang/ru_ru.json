@@ -7,6 +7,14 @@
 	
 	"item.lu.moon_cheese" : "Лунный сыр",
 	
+	"item.lu.gravity_module"        : "Модуль гравитации",
+	"item.lu.gravity_module_moon"   : "Лунный модуль гравитации",
+	"item.lu.gravity_module_extra"  : "Модуль гравитации E",
+	"item.lu.gravity_module_medium" : "Модуль гравитации M",
+	"item.lu.gravity_module_lite"   : "Модуль гравитации L",
+	"item.lu.gravity_module_up"     : "Модуль гравитации UP",
+	"item.lu.gravity_module_down"   : "Модуль гравитации DOWN",
+	
 	"item.lu.silver_ingot"      : "Серебряный слиток",
 	"item.lu.tin_ingot"         : "Оловянный слиток",
 	"item.lu.bronze_ingot"      : "Бронзовый слиток",
@@ -25,7 +33,7 @@
 	"item.lu.nickel_ingot"      : "Никелевый слиток",
 	"item.lu.lead_ingot"        : "Свинцовый слиток",
 	"item.lu.babbitt_ingot"     : "Баббитовый слиток",
-	"item.lu.manganin_ingot"     : "Манганиновый слиток",
+	"item.lu.manganin_ingot"    : "Манганиновый слиток",
 	"item.lu.chrome_ingot"      : "Хромовый слиток",
 	"item.lu.nichrome_ingot"    : "Нихромовый слиток",
 	"item.lu.cobalt_ingot"      : "Кобальтовый слиток",
@@ -54,5 +62,9 @@
 	"item.lu.adamantium_ingot"  : "Адамантовый слиток",
 	"item.lu.mifril_ingot"      : "Мифриловый слиток",
 	"item.lu.terastal_ingot"    : "Терасталиевый слиток",
-	"item.lu.gravigrum_ingot"   : "Гравигрумовый слиток"
+	"item.lu.gravigrum_ingot"   : "Гравигрумовый слиток",
+	
+	"commands.lu.switchdimension.notplayer" : "Эту команду может использовать только игрок!",
+	"commands.lu.switchdimension.already"   : "Вы уже и так в этом измерении [{dimension}]!",
+	"commands.lu.switchdimension"           : "Вы телепортированы в измерение [{dimension}]!"
 }

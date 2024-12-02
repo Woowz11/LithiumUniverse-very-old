@@ -1,5 +1,6 @@
 package woowz.lithiumuniverse.lu.check;
 
+import com.google.common.collect.Iterables;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.animal.SnowGolem;
@@ -11,8 +12,27 @@ import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.monster.*;
 import net.minecraft.world.entity.monster.breeze.Breeze;
 import net.minecraft.world.entity.monster.warden.Warden;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 public class MobInformation {
+    /* Получить кол-во предметов у сущности */
+    public static int GetItemsCountInInventory(LivingEntity entity , Item item){
+        Iterable<net.minecraft.world.item.ItemStack> slots = entity.getAllSlots();
+        if(entity instanceof Player){
+            slots = Iterables.concat(slots,((Player) entity).getInventory().items);
+        }
+        int result = 0;
+        for(ItemStack slotitem : slots){
+            if(slotitem.is(item)){
+                result += slotitem.getCount();
+            }
+        }
+        return result;
+    }
+
+    /* Сущности нужен кислород? */
     public static boolean NeedOxygen(LivingEntity entity){
         boolean result = true;
 

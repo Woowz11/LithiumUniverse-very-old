@@ -40,7 +40,9 @@
       "minecraft:ore_diamond_large",
       "minecraft:ore_diamond_buried",
       "minecraft:ore_copper",
-      "minecraft:disk_gravel"
+      "minecraft:disk_gravel",
+	  "lu:crater",
+	  "lu:crater_big"
     ]
   ]
 }

@@ -10,6 +10,14 @@ import java.lang.reflect.Method;
 public class Private {
     public static Logger L = LogUtils.getLogger();
 
+    public static Class<?>[] GetClassFromArgs(Object... Args){
+        Class<?>[] result = new Class<?>[Args.length];
+        for(int i = 0; i < Args.length; i++){
+            result[i] = Args[i].getClass();
+        }
+        return result;
+    }
+
     /*Получить приватную переменную*/
     public static <T> T Get(Object Comp, String ValueName, Class<T> fieldType){
         try {
@@ -29,7 +37,7 @@ public class Private {
                 return fieldType.cast(value);
             }
         } catch (NoSuchFieldException | IllegalAccessException e){
-            L.error("Can't get private ({}) value {}", fieldType.getName(), e.getMessage());
+            L.error("Can't get private value ({}): {} [{}]", fieldType.getName(), e.getMessage(), e.toString());
             return null;
         }
     }
@@ -41,36 +49,51 @@ public class Private {
             ClassField.setAccessible(true);
             ClassField.set(Comp,Value);
         } catch (NoSuchFieldException | IllegalAccessException e) {
-            L.error("Can't set private ({}) value {}", Value.getClass().getName(), e.getMessage());
+            L.error("Can't set private value ({}): {} [{}]", Value.getClass().getName(), e.getMessage(), e.toString());
         }
     }
 
     /*Вызвать приватную функцию*/
-    public static void Run(Object Comp, String VoidName, Object[] Args){
+    public static Object Run(Object Comp, String VoidName, Object... Args){
         try {
-            Method privateMethod = Comp.getClass().getDeclaredMethod(VoidName, String[].class);
+            Method privateMethod = Comp.getClass().getDeclaredMethod(VoidName,Args.length==0?null:GetClassFromArgs(Args));
             privateMethod.setAccessible(true);
-            privateMethod.invoke(Comp, Args);
-        } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
-            L.error("Can't run private void {}: {}", VoidName, e.getMessage());
-        }
-    }
-    public static void Run(Object Comp, String VoidName){
-        Run(Comp,VoidName,new Object[]{});
-    }
-
-    /*Вызывать приватную функцию с возвратом*/
-    public static Object RunReturn(Object Comp, String VoidName, Object[] Args){
-        try {
-            Method privateMethod = Comp.getClass().getDeclaredMethod(VoidName, String[].class);
-            privateMethod.setAccessible(true);
-            return privateMethod.invoke(Comp, Args);
-        } catch (NoSuchMethodException | IllegalAccessException | InvocationTargetException e) {
-            L.error("Can't run private void (with return) {}: {}", VoidName, e.getMessage());
+            return privateMethod.invoke(Comp,Args.length==0?null:Args);
+        } catch (NoSuchMethodException e) {
+            L.error("Can't run private void ({}): <NOT FOUND> {} [{}]", VoidName, e.getMessage(), e.toString());
+        } catch (IllegalAccessException e){
+            L.error("Can't run private void ({}): <NOT HAS ACCESS> {} [{}]", VoidName, e.getMessage(), e.toString());
+        } catch (InvocationTargetException e){
+            L.error("Can't run private void ({}): <NEED READ...> {} [{}]", VoidName, e.getMessage(), e.toString());
         }
         return null;
     }
-    public static Object RunReturn(Object Comp, String VoidName){
-        return RunReturn(Comp,VoidName,new Object[]{});
+
+    /*Вызвать приватную функцию (с суперами)*/
+    public static Object RunWithSuper(Object Comp, String VoidName, Object... Args){
+        try {
+            Method privateMethod = FindSuperMethod(Comp.getClass(),VoidName, Args);
+            privateMethod.setAccessible(true);
+            return privateMethod.invoke(Comp,Args.length==0?null:Args);
+        } catch (NoSuchMethodException e) {
+            L.error("Can't run private void <SUPER> ({}): <NOT FOUND> {} [{}]", VoidName, e.getMessage(), e.toString());
+        } catch (IllegalAccessException e){
+            L.error("Can't run private void <SUPER> ({}): <NOT HAS ACCESS> {} [{}]", VoidName, e.getMessage(), e.toString());
+        } catch (InvocationTargetException e){
+            L.error("Can't run private void <SUPER> ({}): <NEED READ...> {} [{}]", VoidName, e.getMessage(), e.toString());
+        }
+        return null;
+    }
+    private static Method FindSuperMethod(Class<?> clazz, String VoidName, Object... Args) throws NoSuchMethodException{
+        try{
+            return clazz.getDeclaredMethod(VoidName,Args.length==0?null:GetClassFromArgs(Args));
+        } catch (NoSuchMethodException e){
+            Class<?> sup = clazz.getSuperclass();
+            if(sup != null){
+                return FindSuperMethod(sup,VoidName,Args);
+            }else{
+                throw e;
+            }
+        }
     }
 }

@@ -1231,6 +1231,13 @@ public class CreativeModeTabsMixin {
             CATEGORY.accept(Items.MAP);
             CATEGORY.accept(Items.WRITABLE_BOOK);
             CATEGORY.accept(Items.WIND_CHARGE);
+            CATEGORY.accept(MODItems.GRAVITY_MODULE.get());
+            CATEGORY.accept(MODItems.GRAVITY_MODULE_EXTRA.get());
+            CATEGORY.accept(MODItems.GRAVITY_MODULE_MEDIUM.get());
+            CATEGORY.accept(MODItems.GRAVITY_MODULE_LITE.get());
+            CATEGORY.accept(MODItems.GRAVITY_MODULE_UP.get());
+            CATEGORY.accept(MODItems.GRAVITY_MODULE_DOWN.get());
+            CATEGORY.accept(MODItems.GRAVITY_MODULE_MOON.get());
             CATEGORY.accept(Items.ENDER_PEARL);
             CATEGORY.accept(Items.ENDER_EYE);
             CATEGORY.accept(Items.EXPERIENCE_BOTTLE);
