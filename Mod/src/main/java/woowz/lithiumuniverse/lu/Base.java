@@ -1,10 +1,9 @@
 package woowz.lithiumuniverse.lu;
 
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import woowz.lithiumuniverse.lu.events.EventsBUS;
 import woowz.lithiumuniverse.lu.register.DatapackBase;
 import woowz.lithiumuniverse.lu.register.MODBlocks;
 import woowz.lithiumuniverse.lu.register.MODItems;
@@ -15,8 +14,9 @@ public class Base
     public Base()
     {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        REGISTER_EVENTS(bus);
 
-        bus.addListener(this::commonSetup);
+        /*=================================================================*/
 
         /* Регистрация новых предметов */
         MODItems.register(bus);
@@ -25,11 +25,10 @@ public class Base
         /* Регистрация остального в Datapack */
         DatapackBase.register(bus);
 
-        MinecraftForge.EVENT_BUS.register(this);
+        /*=================================================================*/
     }
 
-    private void commonSetup(final FMLCommonSetupEvent event)
-    {
-
+    private void REGISTER_EVENTS(IEventBus B){
+        B.addListener(EventsBUS::REGcommonSetup);
     }
 }

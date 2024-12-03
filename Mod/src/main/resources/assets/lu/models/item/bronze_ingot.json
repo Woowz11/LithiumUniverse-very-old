@@ -1,6 +1,6 @@
 {
 	"parent": "minecraft:item/generated",
 	"textures":{
-		"layer0": "lu:item/wip"
+		"layer0": "lu:item/metal/bronze/ingot"
 	}
 }

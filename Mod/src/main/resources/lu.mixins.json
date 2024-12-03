@@ -8,6 +8,7 @@
     "CreativeModeTabsMixin",
     "FallingBlockEntityMixin",
     "ForgeHooksMixin",
+    "ItemEntityMixin",
     "LevelMixin",
     "LivingEntityMixin",
     "PrimaryLevelDataMixin"
